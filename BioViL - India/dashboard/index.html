@@ -8,16 +8,16 @@
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
     <title>BioViL Impact Dashboard</title>
-    <meta name="description" content="Live monitoring of BioViL's environmental and social KPIs: CO2e avoided, waste diverted, biogas produced and smoke-free cooking hours across our biodigester systems in Assam, India." />
+    <meta name="description" content="Estimated environmental impact and recorded results of BioViL's first biodigester in Jagun, Assam." />
     <link rel="canonical" href="https://biovil.co.in/dashboard/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://biovil.co.in/dashboard/" />
     <meta property="og:title" content="BioViL Impact Dashboard" />
-    <meta property="og:description" content="Live monitoring of BioViL's environmental and social KPIs: CO2e avoided, waste diverted, biogas produced and smoke-free cooking hours." />
+    <meta property="og:description" content="Estimated environmental impact and recorded results of BioViL's first biodigester in Jagun, Assam." />
     <meta property="og:image" content="https://biovil.co.in/assets/logo-colour.png" />
     <meta property="twitter:card" content="summary" />
     <meta property="twitter:title" content="BioViL Impact Dashboard" />
-    <meta property="twitter:description" content="Live monitoring of BioViL's environmental and social KPIs." />
+    <meta property="twitter:description" content="Estimated environmental impact and recorded results of BioViL's first biodigester in Jagun, Assam." />
     <meta property="twitter:image" content="https://biovil.co.in/assets/logo-colour.png" />
     <link rel="stylesheet" href="style.css">
     <!-- Web fonts (self-hosted) -->
@@ -60,9 +60,9 @@
                     <i data-lucide="users"></i>
                     <span class="nav-label">Social Impact</span>
                 </a>
-                <a href="project1.html#health-tab" class="nav-item" title="System Health">
+                <a href="project1.html#health-tab" class="nav-item" title="Operations">
                     <i data-lucide="activity"></i>
-                    <span class="nav-label">System Health</span>
+                    <span class="nav-label">Operations</span>
                 </a>
             </nav>
 
@@ -71,10 +71,10 @@
                     <i data-lucide="arrow-left"></i>
                     <span class="nav-label">Back to Site</span>
                 </a>
-                <p class="nav-label">Pioneer Phase</p>
+                <p class="nav-label">Catalyst cycle 2025/26</p>
                 <div class="status-indicator">
-                    <span class="dot pulse"></span>
-                    <span class="nav-label">Live Data System</span>
+                    <span class="dot"></span>
+                    <span class="nav-label">Prototype running</span>
                 </div>
             </div>
         </aside>
@@ -84,25 +84,22 @@
             <header class="top-header">
                 <div>
                     <h1 class="page-title">Impact Dashboard</h1>
-                    <p class="subtitle">Real-time monitoring of BioViL's environmental and social KPIs.</p>
+                    <p class="subtitle">Estimated environmental impact and recorded results of BioViL's first biodigester in Jagun, Assam.</p>
+                    <p class="subtitle" id="last-updated"></p>
                 </div>
-                    <button class="date-filter">
-                        <i data-lucide="calendar"></i>
-                        <span id="date-filter-label">Since Jan 2026</span>
-                        <i data-lucide="chevron-down" class="dropdown-icon"></i>
-                    </button>
             </header>
+            <p class="disclosure">Estimates, not measurements. No meters are installed yet, so these figures are calculated from the planned feed of 600 kg of dung a month and published emission factors. <a href="project1.html#environmental-tab">How we calculate them</a></p>
 
-            <!-- Hero KPI Cards (Real data from Project 1 — operational since Jan 15, 2026) -->
+            <!-- KPI cards: estimates from data.js -->
             <section class="kpi-grid">
                 <div class="kpi-card glass-panel interactive-hover">
                     <div class="kpi-icon-wrapper env-accent">
                         <i data-lucide="cloud-off"></i>
                     </div>
                     <div class="kpi-details">
-                        <p class="kpi-label">CO₂e Avoided</p>
-                        <h2 class="kpi-value"><span id="kpi-co2">1,021</span> <span class="unit">kg</span></h2>
-                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> ~1.02 tons cumulative</p>
+                        <p class="kpi-label">GHGe Avoided (estimate)</p>
+                        <h2 class="kpi-value"><span id="kpi-net"></span> <span class="unit">kg CO₂e</span></h2>
+                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> Net, since 15 Jan 2026</p>
                     </div>
                 </div>
 
@@ -111,9 +108,9 @@
                         <i data-lucide="recycle"></i>
                     </div>
                     <div class="kpi-details">
-                        <p class="kpi-label">Waste Diverted</p>
-                        <h2 class="kpi-value"><span id="kpi-waste">1,400</span> <span class="unit">kg</span></h2>
-                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> 600 kg/mo manure</p>
+                        <p class="kpi-label">Dung Digested (estimate)</p>
+                        <h2 class="kpi-value"><span id="kpi-dung"></span> <span class="unit">kg</span></h2>
+                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> At 600 kg a month</p>
                     </div>
                 </div>
 
@@ -122,85 +119,58 @@
                         <i data-lucide="zap"></i>
                     </div>
                     <div class="kpi-details">
-                        <p class="kpi-label">Biogas Produced</p>
-                        <h2 class="kpi-value"><span id="kpi-biogas">47</span> <span class="unit">m³</span></h2>
-                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> ~20 m³/month</p>
+                        <p class="kpi-label">Biogas Produced (estimate)</p>
+                        <h2 class="kpi-value"><span id="kpi-gas"></span> <span class="unit">m³</span></h2>
+                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> Varies with the season</p>
                     </div>
                 </div>
 
                 <div class="kpi-card glass-panel interactive-hover">
                     <div class="kpi-icon-wrapper social-accent">
-                        <i data-lucide="smile"></i>
+                        <i data-lucide="trees"></i>
                     </div>
                     <div class="kpi-details">
-                        <p class="kpi-label">Smoke-Free Hours</p>
-                        <h2 class="kpi-value"><span id="kpi-smoke">210</span> <span class="unit">hrs</span></h2>
-                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> ~3 hrs/day saved</p>
+                        <p class="kpi-label">Firewood Not Burned (estimate)</p>
+                        <h2 class="kpi-value"><span id="kpi-wood"></span> <span class="unit">kg</span></h2>
+                        <p class="kpi-trend positive"><i data-lucide="trending-up"></i> Up to 120 kg a month</p>
                     </div>
                 </div>
             </section>
 
             <!-- Charts Section -->
             <section class="charts-grid">
-                <!-- Main Trend Chart -->
+                <!-- Trend chart -->
                 <div class="chart-card glass-panel main-chart">
                     <div class="chart-header">
-                        <h2>Biogas Output & Waste Input</h2>
-                        <button class="icon-btn"><i data-lucide="more-horizontal"></i></button>
+                        <h2>Weekly Dung Input and Biogas (estimate)</h2>
                     </div>
                     <div class="chart-container">
-                        <canvas id="trendChart"></canvas>
+                        <canvas id="trendChart" role="img"></canvas>
                     </div>
                 </div>
 
-                <!-- Doughnut Chart -->
-                <div class="chart-card glass-panel side-chart">
+                <!-- Breakdown chart, the same as on the project page -->
+                <div class="chart-card glass-panel">
                     <div class="chart-header">
-                        <h2>Feedstock Composition</h2>
+                        <h2>Where the Estimate Comes From</h2>
                     </div>
-                    <div class="chart-container doughnut-container">
-                        <canvas id="compositionChart"></canvas>
+                    <div class="chart-container" style="height: 220px;">
+                        <canvas id="climateImpactChart" role="img"></canvas>
                     </div>
-                    <div class="chart-legend" id="compositionLegend"></div>
+                    <p class="net-note" id="climate-net-impact"></p>
                 </div>
 
-                <!-- Secondary Bar Chart -->
-                <div class="chart-card glass-panel bottom-chart">
+                <!-- Roadmap -->
+                <div class="chart-card glass-panel">
                     <div class="chart-header">
-                        <h2>Active Biodigester Systems</h2>
+                        <h2>Roadmap</h2>
+                        <span class="badge">1 of 3 farms</span>
                     </div>
-                    <div class="chart-container bar-container">
-                        <canvas id="adoptionChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Progress Goals Chart -->
-                <div class="chart-card glass-panel bottom-chart">
-                    <div class="chart-header">
-                        <h2>Pioneer Phase Scaling Goal</h2>
-                    </div>
-                    <div class="goal-container">
-                        <div class="circular-progress">
-                            <svg viewBox="0 0 36 36" class="circular-chart">
-                                <path class="circle-bg"
-                                  d="M18 2.0845
-                                    a 15.9155 15.9155 0 0 1 0 31.831
-                                    a 15.9155 15.9155 0 0 1 0 -31.831"
-                                />
-                                <path class="circle"
-                                  stroke-dasharray="20, 100"
-                                  d="M18 2.0845
-                                    a 15.9155 15.9155 0 0 1 0 31.831
-                                    a 15.9155 15.9155 0 0 1 0 -31.831"
-                                />
-                                <text x="18" y="20.35" class="percentage">20%</text>
-                            </svg>
-                        </div>
-                        <div class="goal-details">
-                            <p>Target: 5 Active Systems by Year End</p>
-                            <span>Currently: 1 Biodigester (Rampur)</span>
-                        </div>
-                    </div>
+                    <ul class="specs-list">
+                        <li><strong>Phase 1, done Jan 2026</strong> Prototype built in Jagun, Assam</li>
+                        <li><strong>Phase 2, target 2027</strong> 3 farms in Assam. 1 of 3 so far</li>
+                        <li><strong>Phase 3, target 2030</strong> 10 villages, the long term aim</li>
+                    </ul>
                 </div>
             </section>
         </main>

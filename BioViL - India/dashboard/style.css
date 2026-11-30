@@ -188,16 +188,6 @@ body {
     border-radius: 50%;
 }
 
-.pulse {
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-
 /* Main Content Area */
 .main-content {
     flex: 1;
@@ -223,22 +213,6 @@ body {
 .subtitle {
     color: var(--text-secondary);
     font-size: 15px;
-}
-
-.date-filter {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    font-size: 14px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    border-radius: var(--radius-md);
-}
-
-.date-filter i {
-    width: 16px;
-    height: 16px;
 }
 
 /* KPI Grid */
@@ -288,9 +262,6 @@ body {
     color: var(--text-secondary);
     font-size: 13px;
     margin-bottom: 6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .kpi-value {
@@ -320,7 +291,7 @@ body {
 /* Charts Area */
 .charts-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr;
     gap: 20px;
 }
 
@@ -342,16 +313,6 @@ body {
     font-weight: 500;
 }
 
-.icon-btn {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.icon-btn:hover { color: var(--text-primary); }
-
 .chart-container {
     position: relative;
     width: 100%;
@@ -360,103 +321,6 @@ body {
 
 .main-chart {
     min-height: 400px;
-}
-
-.side-chart {
-    min-height: 400px;
-}
-
-.bottom-chart {
-    min-height: 250px;
-}
-
-/* Custom Chart Legend for Doughnut */
-.chart-legend {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 14px;
-}
-
-.legend-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text-secondary);
-}
-
-.legend-color {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.legend-value {
-    font-weight: 600;
-}
-
-/* Circular Progress Chart SVG */
-.goal-container {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    height: 100%;
-}
-
-.circular-progress {
-    width: 120px;
-    height: 120px;
-}
-
-.circular-chart {
-    display: block;
-    margin: 0 auto;
-    max-width: 80%;
-    max-height: 250px;
-}
-
-.circle-bg {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.1);
-    stroke-width: 3.8;
-}
-
-.circle {
-    fill: none;
-    stroke-width: 3.8;
-    stroke-linecap: round;
-    stroke: var(--accent-primary);
-    animation: progress 2s ease-out forwards;
-}
-
-@keyframes progress {
-    0% { stroke-dasharray: 0 100; }
-}
-
-.percentage {
-    fill: var(--text-primary);
-    font-family: var(--font-base);
-    font-size: 8px;
-    font-weight: 600;
-    text-anchor: middle;
-}
-
-.goal-details p {
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 4px;
-}
-
-.goal-details span {
-    color: var(--text-secondary);
-    font-size: 14px;
 }
 
 /* Project Profile & Financials Extras */
@@ -489,6 +353,7 @@ body {
 
 .specs-list li strong {
     display: block;
+    font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 4px;
     font-size: 13px;
@@ -579,6 +444,9 @@ body {
 .tab-content {
     display: none;
     animation: fadeIn 0.4s ease forwards;
+    /* The script writes the tab into the address. This keeps the browser from
+       scrolling to the tab and hiding the title and the disclosure above it. */
+    scroll-margin-top: 9999px;
 }
 
 .tab-content.active {
@@ -588,6 +456,51 @@ body {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estimate notes, badges and the method text */
+.disclosure {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    border-left: 2px solid var(--accent-primary);
+    padding-left: 12px;
+    margin-bottom: 24px;
+}
+
+.disclosure a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+}
+
+.net-note { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+
+.badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 20px;
+    color: var(--accent-env);
+    letter-spacing: 0.3px;
+}
+
+.method p, .method li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.method ul { list-style: none; margin-top: 12px; }
+.method li { margin-bottom: 8px; }
+.method li strong { color: var(--text-primary); font-weight: 600; }
+
+/* Grid children may shrink, so charts follow a narrower window */
+.kpi-grid > *, .charts-grid > *, .profile-grid > * { min-width: 0; }
+
+@media (min-width: 1201px) {
+    .kpi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Responsive */
@@ -676,7 +589,7 @@ body {
 }
 
 @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: 1fr; }
+    .kpi-grid, .specs-list { grid-template-columns: 1fr; }
     .main-content { padding: 16px 20px; }
     .page-title { font-size: 24px; }
 }
